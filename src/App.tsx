@@ -1,4 +1,5 @@
 import Hero from "../src/components/Hero"
+import Pricing from "../src/components/Pricing"
 
 function App() {
     
@@ -8,6 +9,7 @@ function App() {
    
     <div>
     <Hero />
+    <Pricing />
     </div>
   )
 }
