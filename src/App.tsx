@@ -1,4 +1,4 @@
-import Button from "./components/Button"
+import Hero from "../src/components/Hero"
 
 function App() {
     
@@ -7,7 +7,7 @@ function App() {
   return (
    
     <div>
-    <h2>Welco1me to Biashara Softwares</h2>
+    <Hero />
     </div>
   )
 }

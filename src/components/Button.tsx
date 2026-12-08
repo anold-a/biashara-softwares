@@ -13,7 +13,7 @@ const base =
 
 const variants: Record<Variant, string> = {
   primary: 'bg-purple text-white hover:bg-purple/90',
-  secondary: 'border border-borders bg-white text-navy hover:bg-lavender',
+  secondary: 'border border-black-2px bg-white text-navy hover:bg-lavender',
 }
 
 export default function Button({
