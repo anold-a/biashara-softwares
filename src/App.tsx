@@ -1,15 +1,14 @@
-
+import Button from "./components/Button"
 
 function App() {
-  
-   
+    
 
 
   return (
    
-    <>
-     <h2>Welcome to Amani Labs!</h2>
-    </>
+    <div>
+    <h2>Welco1me to Biashara Softwares</h2>
+    </div>
   )
 }
 
