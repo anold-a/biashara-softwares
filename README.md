@@ -2,7 +2,7 @@
 
 The hero and pricing sections of the Biashara Softwares website, built for the Frontend Developer Intern task.
 
-**Live site:** ...
+**Live site:** https://biashara-softwares-two.vercel.app/
 **Repository:** https://github.com/anold-a/biashara-softwares
 
 ## Tech stack
