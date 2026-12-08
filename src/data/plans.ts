@@ -1,4 +1,4 @@
-export type Billing = 'One-off' | 'Monthly'
+export type Billing = 'one-off' | 'monthly'
 
 export interface Plan {
   id: string

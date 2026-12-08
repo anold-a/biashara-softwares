@@ -1,66 +1,75 @@
-# Biashara Softwares: Frontend Developer Intern task
+# Biashara Softwares: Hero and Pricing
 
-Thank you for applying. This task should take **about 2–3 hours**.
+The hero and pricing sections of the Biashara Softwares website, built for the Frontend Developer Intern task.
 
-**Deadline: Thursday 10 December 2026, 23:59 EAT (East Africa Time).**
+**Live site:** ...
+**Repository:** https://github.com/anold-a/biashara-softwares
 
-## The task
+## Tech stack
 
-Build the **hero section** and the **pricing section** of the Biashara Softwares website, as shown in the designs in the [`design`](design) folder:
+- React + TypeScript (Vite)
+- Tailwind CSS v4 with design tokens in `src/index.css`
+- Inter font
+- pnpm
 
-| Screen size | Design |
-|---|---|
-| Desktop (1280 px) | [`design/desktop-1280.png`](design/desktop-1280.png) |
-| Tablet (768 px) | [`design/tablet-768.png`](design/tablet-768.png) |
-| Mobile (390 px) | [`design/mobile-390.png`](design/mobile-390.png) |
+## Run it locally
 
-The logo and mascot images are in the [`assets`](assets) folder.
+```bash
+pnpm install
+pnpm dev
+```
 
-## Requirements
+Then open the local URL that Vite prints. To make a production build:
 
-1. **React + TypeScript + Tailwind CSS** (Vite or Next.js, your choice).
-2. **Responsive** at 390 px, 768 px and 1280 px, and nothing breaks in between.
-3. **Pricing cards are rendered from an array of data**, not written out three times.
-4. **The One-off / Monthly toggle works**: switching it changes the prices shown on the cards (use the monthly prices in the design notes under each price).
-5. **The mobile menu works**: the menu button opens and closes the navigation on tablet and mobile.
-6. **Accessibility basics**: semantic HTML, alt text on images, visible focus states, buttons that are real buttons.
-7. **Deployed** on Vercel or Netlify.
+```bash
+pnpm build
+pnpm preview
+```
 
-You don't need to build any other sections, a backend, or real links.
+## Features
 
-## Design details
+- Responsive at 390px, 768px and 1280px, checked at the widths in between
+- Pricing cards rendered from one `plans` array
+- One-off / Monthly toggle that changes the prices on the cards
+- Mobile menu on tablet and mobile: opens and closes with the menu button, closes on Escape and when a link is clicked
+- Accessibility basics: semantic HTML, alt text, visible focus states, real buttons, `aria-expanded` and `aria-pressed` where needed
 
-| Token | Value |
-|---|---|
-| Purple (primary: buttons, highlights) | `#5E17EB` |
-| Orange (accent: badges, small highlights) | `#FF7A1F` |
-| Navy (text) | `#1D0B45` |
-| Lavender (light backgrounds) | `#F4EDFF` |
-| Muted text | `#5B5475` |
-| Borders | `#E7E3F0` |
-| Font | [Inter](https://fonts.google.com/specimen/Inter): 800 for headings, 500–600 for buttons and labels, 400 for body |
-| Corner radius | 10 px buttons, 18 px cards, full pill for chips and the toggle |
+## Project structure
 
-Match the design closely, but use your judgement where something isn't specified. We care more about clean, sensible decisions than pixel-perfect copying.
+```
+src/
+  assets/              logo and mascot
+  components/
+    Header.tsx         logo, nav, menu button (owns menu state)
+    NavLinks.tsx       link list shared by desktop and mobile nav
+    HeroSection.tsx
+    Pricing.tsx        owns billing state, maps over plans
+    BillingToggle.tsx  controlled: receives value and onChange
+    PricingCard.tsx    one card from a plan and the billing mode
+    Button.tsx         shared primary/secondary styles and focus ring
+  data/
+    plans.ts           Plan and Billing types, plans array, formatPrice
+  App.tsx
+  index.css            Tailwind import and design tokens
+```
 
-## How to submit
+## Decisions
 
-Email **biasharasoftwares@gmail.com** with the subject **"Frontend task – Your Name"** and include:
+- **Vite, not Next.js.** It is a single page with no routing or server, and the starter already used Vite.
+- **State lives where it is needed.** `billing` is in `Pricing` because the toggle and the cards share it. `menuOpen` is in `Header` because nothing else uses it.
+- **Hamburger menu up to `lg` (1024px).** The brief wants the menu button on tablet, so the desktop nav only appears from `lg`.
+- **Toggle as two buttons with `aria-pressed`,** inside a labelled `role="group"`. They are real buttons, so keyboard use works without extra code.
+- **Prices are numbers in the data,** formatted in one `formatPrice` helper. The Custom plan has `price: null` and shows "Let's talk".
+- **Monthly mode swaps the prices.** The big price becomes the monthly amount with `/month`, and the line below shows the one-off amount. The brief only says the prices change, so this is my reading of it.
+- **Design tokens as Tailwind theme variables,** so components use `bg-purple` or `text-navy` and never raw hex values.
+- **Button variants for colour.** `className` on `Button` is only for layout, which avoids class conflicts.
 
-1. The link to your **GitHub repository** (public).
-2. The link to your **live site**.
-3. A short note (**up to 150 words**): what you would improve with more time, and any decisions you made.
+## What I would improve with more time
 
-## What we look at
+- Trap focus inside the mobile menu and return focus to the menu button when it closes
+- Animate the menu and the price change
+- Add tests for the toggle and the menu
+- Check colour contrast on the orange badge
+- Self-host the font to avoid a layout shift
 
-- How closely it matches the design at all three sizes
-- Component structure and code readability
-- The toggle, the mobile menu and the data-driven pricing cards
-- Your commit history (small, clear commits are better than one big upload)
-- Your note
-
-You may use AI tools, but **be ready to explain every line of your code** if we invite you to an interview.
-
-Good luck!
-
-*Prices in the design are sample data for this task only.*
+Prices shown are sample data for this task only.
