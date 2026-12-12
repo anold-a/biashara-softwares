@@ -16,7 +16,7 @@ export default function Pricing() {
         <div className="mt-8  flex items-center justify-center">
           <BillingToggle value={billing} onChange={setBilling} />
         </div>
-      <div className="mx-auto mt-12 grid max-w-6xl gap-6 md:grid-cols-3">
+      <div className="mx-auto mt-12 grid max-w-6xl gap-6 md:grid-cols-1 lg:grid-cols-3">
         {plans.map((plan) => (
           <PricingCard key={plan.id} plan={plan} billing={billing} />
         ))}
