@@ -20,6 +20,8 @@ export const plans: Plan[] = [
     price: { 'one-off': 25000, monthly: 2500 },
     features: ['One-page website', 'Mobile-friendly design', 'WhatsApp chat button',"1 month of support"],
     cta: 'Choose Starter',
+      highlighted: true,
+    badge: 'Most popular',
   },
   {
     id: 'business',
@@ -28,8 +30,6 @@ export const plans: Plan[] = [
     price: { 'one-off': 60000, monthly: 6000 },
     features: ['Up to 8 pages', 'Edit content yourself(CMS)', 'M-PESA payments', 'Basic SEO setup',"3 months of support"],
     cta: 'Choose Business',
-    highlighted: true,
-    badge: 'Most popular',
   },
   {
     id: 'custom',
